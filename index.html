@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#06080F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>NEXUS</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+:root{
+  --bg:#06080F;--bg2:#090C15;--bg3:#0D1220;--bg4:#111928;--bg5:#182035;
+  --gold:#F5C842;--goldD:#C9A12A;--goldA:rgba(245,200,66,.1);--goldAA:rgba(245,200,66,.05);
+  --mint:#00E5A0;--mintA:rgba(0,229,160,.1);
+  --sky:#2196F3;--skyA:rgba(33,150,243,.1);
+  --rose:#FF4D6D;--roseA:rgba(255,77,109,.1);
+  --violet:#9D8FFF;--violetA:rgba(157,143,255,.1);
+  --orange:#FF7043;
+  --t1:#EEF2FF;--t2:#6B7FA3;--t3:#2D3F5C;
+  --border:rgba(255,255,255,.05);--r:14px;--r2:20px;
+}
+body{font-family:'Vazirmatn',sans-serif;background:var(--bg);color:var(--t1);-webkit-font-smoothing:antialiased}
+body.en{font-family:'DM Sans',sans-serif;direction:ltr}
+body.fa{direction:rtl}
+[data-fa],[data-en]{display:none}
+body.fa [data-fa]{display:inline}
+body.en [data-en]{display:inline}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;overflow:hidden;z-index:10}
+.screen.active{display:flex}
+.bg-mesh{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);animation:fl 12s ease-in-out infinite}
+.o1{width:380px;height:380px;background:radial-gradient(circle,rgba(245,200,66,.08),transparent 70%);top:-100px;right:-100px}
+.o2{width:320px;height:320px;background:radial-gradient(circle,rgba(0,229,160,.05),transparent 70%);bottom:-80px;left:-80px;animation-delay:-4s}
+.o3{width:260px;height:260px;background:radial-gradient(circle,rgba(33,150,243,.04),transparent 70%);top:35%;left:15%;animation-delay:-8s}
+@keyframes fl{0%,100%{transform:translate(0,0)}33%{transform:translate(18px,-22px)}66%{transform:translate(-12px,16px)}}
+
+/* LANG SCREEN */
+#ls{background:var(--bg);align-items:center;justify-content:center;z-index:100}
+.lw{width:100%;max-width:360px;padding:40px 28px;text-align:center;position:relative;z-index:1}
+.ll{width:78px;height:78px;border-radius:24px;background:linear-gradient(135deg,var(--gold),var(--goldD));display:flex;align-items:center;justify-content:center;margin:0 auto 26px;box-shadow:0 12px 44px rgba(245,200,66,.35)}
+.lt{font-family:'DM Sans';font-size:40px;font-weight:900;letter-spacing:10px;color:var(--t1);margin-bottom:4px}
+.ls2{font-family:'DM Sans';font-size:11px;color:var(--t2);letter-spacing:4px;margin-bottom:50px}
+.lhint{font-size:14px;color:var(--t2);margin-bottom:20px;font-family:'DM Sans'}
+.lcards{display:flex;gap:14px;justify-content:center}
+.lcard{flex:1;max-width:150px;padding:22px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);cursor:pointer;transition:.3s}
+.lcard:active{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 30px rgba(245,200,66,.15)}
+.lflag{font-size:34px;margin-bottom:10px}
+.lname{font-size:16px;font-weight:700;color:var(--t1);margin-bottom:3px}
+.lnat{font-size:12px;color:var(--t2);font-family:'DM Sans'}
+
+/* ONBOARDING */
+#obs{background:var(--bg)}
+.obw{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:120px;position:relative;z-index:1}
+.obw::-webkit-scrollbar{display:none}
+.obh{padding:48px 24px 0;text-align:center}
+.obe{width:62px;height:62px;border-radius:20px;background:linear-gradient(135deg,var(--gold),var(--goldD));display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:0 8px 26px rgba(245,200,66,.3)}
+.obbrand{font-family:'DM Sans';font-size:27px;font-weight:900;letter-spacing:8px;color:var(--t1);margin-bottom:3px}
+.obtag{font-size:11px;color:var(--t2);letter-spacing:2px;margin-bottom:26px}
+.obprog{display:flex;gap:5px;padding:0 24px 22px;position:relative;z-index:1}
+.od{flex:1;height:2px;border-radius:1px;background:var(--bg4);transition:.4s}
+.od.done{background:var(--goldD)}
+.od.active{background:linear-gradient(90deg,var(--gold),var(--mint))}
+.obb{padding:0 24px;position:relative;z-index:1}
+.obs{display:none;animation:stin .4s cubic-bezier(.34,1.56,.64,1)}
+.obs.on{display:block}
+@keyframes stin{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
+.onum{font-family:'DM Sans';font-size:11px;color:var(--gold);letter-spacing:2px;margin-bottom:7px;font-weight:600}
+.otit{font-size:21px;font-weight:800;color:var(--t1);margin-bottom:5px;line-height:1.3}
+.odesc{font-size:13px;color:var(--t2);margin-bottom:22px;line-height:1.6}
+.fld{margin-bottom:13px}
+.flbl{font-size:12px;color:var(--t2);margin-bottom:5px;font-weight:500}
+.fld input{width:100%;padding:13px 15px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);color:var(--t1);font-size:15px;font-weight:500;outline:none;transition:.3s;font-family:inherit}
+.fld input:focus{border-color:var(--gold)}
+.fld input::placeholder{color:var(--t3)}
+.twoc{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.bkg{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.bb{padding:13px 7px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;transition:.25s}
+.bb.on{border-color:var(--gold);background:var(--goldAA)}
+.bico{width:35px;height:35px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.bnm{font-size:11px;color:var(--t2);text-align:center;font-weight:500}
+.bb.on .bnm{color:var(--gold)}
+.obf{position:fixed;bottom:0;left:0;right:0;padding:13px 22px 28px;background:linear-gradient(to top,var(--bg) 60%,transparent);z-index:20;display:flex;gap:10px;align-items:center}
+.btnx{flex:1;padding:15px;border:none;outline:none;cursor:pointer;background:linear-gradient(135deg,var(--gold),var(--goldD));border-radius:var(--r);font-size:15px;font-weight:700;color:#000;box-shadow:0 8px 22px rgba(245,200,66,.3);transition:.2s;font-family:inherit}
+.btnx:active{transform:scale(.97)}
+.btnb{width:49px;height:49px;border:1px solid var(--border);border-radius:var(--r);background:var(--bg3);color:var(--t2);font-size:19px;cursor:pointer;display:none;align-items:center;justify-content:center;transition:.2s}
+
+/* APP */
+#apps{background:var(--bg)}
+.apgs{flex:1;overflow:hidden;position:relative;z-index:1}
+.tp{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:86px;display:none;flex-direction:column}
+.tp.on{display:flex}
+.tp::-webkit-scrollbar{display:none}
+.topbar{padding:48px 18px 13px;display:flex;align-items:flex-end;justify-content:space-between;flex-shrink:0}
+.tgr{font-size:12px;color:var(--t2);margin-bottom:2px;font-weight:500}
+.tnm{font-size:22px;font-weight:800;color:var(--t1)}
+.trgt{display:flex;align-items:center;gap:9px}
+.tib{width:39px;height:39px;border-radius:12px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.ndot{position:absolute;top:8px;right:8px;width:7px;height:7px;background:var(--rose);border-radius:50%;border:2px solid var(--bg)}
+.tav{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--goldD));display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#000;cursor:pointer;font-family:'DM Sans'}
+.ltgl{width:39px;height:39px;border-radius:12px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11px;font-weight:700;color:var(--t2);font-family:'DM Sans';transition:.2s}
+.ltgl:active{border-color:var(--gold);color:var(--gold)}
+
+/* Balance Card */
+.bc{margin:0 15px 17px;border-radius:var(--r2);overflow:hidden;position:relative;background:linear-gradient(135deg,#0F1A2E,#0A1020);border:1px solid rgba(245,200,66,.15);padding:21px;box-shadow:0 18px 55px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05)}
+.bcsh{position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(245,200,66,.4),transparent)}
+.bcgr{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);background-size:30px 30px}
+.bctag{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--t2);margin-bottom:14px;font-weight:500;position:relative;z-index:1}
+.bcp{width:6px;height:6px;border-radius:50%;background:var(--mint);animation:pls 2s infinite}
+@keyframes pls{0%,100%{box-shadow:0 0 0 0 rgba(0,229,160,.4)}50%{box-shadow:0 0 0 5px rgba(0,229,160,0)}}
+.bcamt{font-family:'DM Sans';font-size:35px;font-weight:900;color:var(--t1);margin-bottom:4px;position:relative;z-index:1;letter-spacing:-1px}
+.bccurr{font-size:13px;font-weight:500;color:var(--t2);margin:0 5px}
+.bcchg{font-size:12px;color:var(--mint);font-weight:600;margin-bottom:16px;position:relative;z-index:1;font-family:'DM Sans'}
+.bcdiv{height:1px;background:var(--border);margin-bottom:13px;position:relative;z-index:1}
+.bcsts{display:flex;justify-content:space-between;position:relative;z-index:1}
+.bcst .lbl{font-size:11px;color:var(--t2);margin-bottom:3px;font-weight:500}
+.bcst .val{font-size:14px;font-weight:700;font-family:'DM Sans'}
+
+/* Quick Actions */
+.qar{padding:0 15px 17px;display:flex;gap:9px;overflow-x:auto}
+.qar::-webkit-scrollbar{display:none}
+.qab{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:6px;width:66px;cursor:pointer}
+.qai{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--bg3);border:1px solid var(--border);transition:.2s}
+.qab:active .qai{transform:scale(.91);border-color:var(--gold)}
+.qal{font-size:11px;color:var(--t2);text-align:center;font-weight:500;white-space:nowrap}
+.sechdr{display:flex;align-items:center;justify-content:space-between;padding:0 15px;margin-bottom:9px}
+.sectit{font-size:15px;font-weight:700;color:var(--t1)}
+.secmr{font-size:12px;color:var(--gold);font-weight:600;cursor:pointer}
+
+/* Insight Cards */
+.insc{display:flex;gap:10px;padding:0 15px 15px;overflow-x:auto}
+.insc::-webkit-scrollbar{display:none}
+.icard{flex-shrink:0;width:205px;padding:14px;border-radius:var(--r2);border:1px solid var(--border);background:var(--bg3);cursor:pointer;transition:.25s}
+.icard:active{transform:scale(.97)}
+.iico{font-size:20px;margin-bottom:7px}
+.itit{font-size:13px;font-weight:700;color:var(--t1);margin-bottom:4px;line-height:1.3}
+.ibdy{font-size:11px;color:var(--t2);line-height:1.5}
+.ibdg{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;margin-bottom:6px;font-family:'DM Sans'}
+.ihigh{border-color:rgba(255,77,109,.25);background:linear-gradient(135deg,rgba(255,77,109,.06),var(--bg3))}
+.imed{border-color:rgba(245,200,66,.2);background:linear-gradient(135deg,rgba(245,200,66,.04),var(--bg3))}
+.ilow{border-color:rgba(0,229,160,.18);background:linear-gradient(135deg,rgba(0,229,160,.04),var(--bg3))}
+
+/* Accounts */
+.accard{margin:0 15px 11px;padding:17px;border-radius:var(--r2);background:var(--bg3);border:1px solid var(--border)}
+.achdr{display:flex;align-items:center;gap:11px;margin-bottom:13px}
+.aclogo{width:41px;height:41px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.acinfo{flex:1}
+.acinfo .nm{font-size:14px;font-weight:700;color:var(--t1)}
+.acinfo .nu{font-size:11px;color:var(--t2);font-family:'DM Sans';margin-top:1px}
+.acbal{font-family:'DM Sans';font-size:18px;font-weight:800;color:var(--gold)}
+.actxns{border-top:1px solid var(--border);padding-top:11px;display:flex;flex-direction:column;gap:7px}
+.txr{display:flex;align-items:center;justify-content:space-between}
+.txl{display:flex;align-items:center;gap:9px}
+.txic{width:31px;height:31px;border-radius:9px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:14px}
+.txd{font-size:12px;font-weight:500;color:var(--t1)}
+.txdt{font-size:10px;color:var(--t2);font-family:'DM Sans'}
+.txam{font-size:12px;font-weight:700;font-family:'DM Sans'}
+.txam.pos{color:var(--mint)}
+.txam.neg{color:var(--rose)}
+
+/* Wealth */
+.nwh{margin:0 15px 13px;padding:17px;border-radius:var(--r2);background:var(--bg3);border:1px solid var(--border);text-align:center}
+.nwl{font-size:12px;color:var(--t2);margin-bottom:6px;font-weight:500}
+.nwv{font-family:'DM Sans';font-size:31px;font-weight:900;color:var(--t1);letter-spacing:-1px}
+.nws{font-size:12px;color:var(--t2);margin-top:4px}
+.tickr{padding:0 15px 13px;display:flex;gap:8px;overflow-x:auto}
+.tickr::-webkit-scrollbar{display:none}
+.tc{flex-shrink:0;padding:10px 12px;border-radius:var(--r);background:var(--bg3);border:1px solid var(--border);min-width:88px}
+.tnm2{font-size:10px;color:var(--t2);font-weight:600;margin-bottom:3px;font-family:'DM Sans'}
+.tpr{font-size:13px;font-weight:800;color:var(--t1);font-family:'DM Sans';margin-bottom:2px}
+.tchg{font-size:11px;font-weight:600;font-family:'DM Sans'}
+.tchg.up{color:var(--mint)}
+.tchg.dn{color:var(--rose)}
+.agrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding:0 15px;margin-bottom:13px}
+.acard{padding:14px;border-radius:var(--r2);background:var(--bg3);border:1px solid var(--border);position:relative}
+.adel{position:absolute;top:9px;left:9px;width:21px;height:21px;border-radius:7px;background:var(--bg4);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11px;color:var(--t2)}
+body.en .adel{right:9px;left:auto}
+.aico{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.atyp{font-size:10px;color:var(--t2);font-weight:500;margin-bottom:3px}
+.aval{font-family:'DM Sans';font-size:16px;font-weight:800;color:var(--t1)}
+.asub{font-size:11px;color:var(--t2);margin-top:2px;font-family:'DM Sans'}
+.addbtn{margin:0 15px 17px;padding:14px;border:1px dashed rgba(245,200,66,.3);border-radius:var(--r2);background:var(--goldAA);display:flex;align-items:center;justify-content:center;gap:9px;color:var(--gold);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s}
+
+/* KPI */
+.kgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding:0 15px;margin-bottom:13px}
+.kcard{padding:14px;border-radius:var(--r2);background:var(--bg3);border:1px solid var(--border)}
+.klbl{font-size:11px;color:var(--t2);margin-bottom:5px;font-weight:500}
+.kval{font-family:'DM Sans';font-size:23px;font-weight:900;margin-bottom:2px}
+.ksub{font-size:10px;color:var(--t2)}
+.chcard{margin:0 15px 11px;padding:16px;border-radius:var(--r2);background:var(--bg3);border:1px solid var(--border)}
+.chtit{font-size:13px;font-weight:700;color:var(--t1);margin-bottom:11px}
+.barw{display:flex;gap:5px;align-items:flex-end;height:74px}
+.bgrp{display:flex;gap:2px;align-items:flex-end;flex:1}
+.bar{flex:1;border-radius:4px 4px 0 0;transition:height .5s cubic-bezier(.4,0,.2,1);min-height:4px}
+.dnw{display:flex;align-items:center;gap:17px}
+.dleg{display:flex;flex-direction:column;gap:6px;flex:1}
+.legr{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--t2)}
+.legd{width:8px;height:8px;border-radius:3px;flex-shrink:0}
+
+/* AI Deep + Market */
+.aidp{margin:0 15px 11px;padding:17px;border-radius:var(--r2);background:linear-gradient(135deg,rgba(157,143,255,.08),var(--bg3));border:1px solid rgba(157,143,255,.2)}
+.aibdg{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:20px;background:rgba(157,143,255,.15);border:1px solid rgba(157,143,255,.25);font-size:11px;font-weight:700;color:var(--violet);margin-bottom:13px}
+.airat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px}
+.airw{padding:10px;background:var(--bg4);border-radius:10px}
+.airw .rl{font-size:10px;color:var(--t2);margin-bottom:3px;font-weight:500}
+.airw .rv{font-family:'DM Sans';font-size:15px;font-weight:800}
+.airw .rn{font-size:10px;color:var(--t2);margin-top:2px}
+.airec{display:flex;align-items:flex-start;gap:8px;padding:10px;background:var(--bg4);border-radius:10px;margin-bottom:7px}
+.airico{font-size:16px;flex-shrink:0;margin-top:1px}
+.airtx{font-size:12px;color:var(--t2);line-height:1.5}
+.airtx strong{color:var(--t1);font-weight:600}
+.mcard{margin:0 15px 11px;padding:16px;border-radius:var(--r2);background:var(--bg3);border:1px solid var(--border)}
+.mhdr{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+.mico{width:41px;height:41px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:21px}
+.mtit{font-size:14px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.mcat{font-size:11px;color:var(--t2);font-weight:500}
+.mbdg{display:inline-flex;padding:3px 9px;border-radius:7px;font-size:11px;font-weight:700;margin-bottom:8px}
+.mdesc{font-size:13px;color:var(--t2);line-height:1.5;margin-bottom:10px}
+.msts{display:flex;gap:9px;margin-bottom:10px}
+.mst{flex:1;text-align:center;padding:8px 0;background:var(--bg4);border-radius:9px}
+.mst .v{font-family:'DM Sans';font-size:14px;font-weight:800;color:var(--t1)}
+.mst .l{font-size:10px;color:var(--t2);margin-top:1px}
+.mcta{width:100%;padding:12px;border:none;border-radius:var(--r);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}
+.mcta:active{transform:scale(.97)}
+
+/* Nav */
+.bnav{height:69px;background:var(--bg2);border-top:1px solid var(--border);display:flex;align-items:center;flex-shrink:0;position:relative;z-index:10}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:7px 0;position:relative;transition:.2s}
+.nico{width:25px;height:25px;display:flex;align-items:center;justify-content:center}
+.nico svg{width:21px;height:21px;stroke-width:1.8;transition:.3s;stroke:var(--t3);fill:none}
+.nlbl{font-size:10px;color:var(--t3);font-weight:500;transition:.3s}
+.ni.on .nico svg{stroke:var(--gold)}
+.ni.on .nlbl{color:var(--gold)}
+.npip{position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:0;transition:.2s}
+.ni.on .npip{opacity:1}
+
+/* Modal */
+.mov{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;display:none;align-items:flex-end;backdrop-filter:blur(6px)}
+.mov.open{display:flex;animation:fdin .25s}
+@keyframes fdin{from{opacity:0}to{opacity:1}}
+.msh{width:100%;background:var(--bg2);border-radius:26px 26px 0 0;padding:20px 20px 36px;border-top:1px solid var(--border);animation:sup .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes sup{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.mhdl{width:36px;height:4px;background:var(--bg5);border-radius:2px;margin:0 auto 17px}
+.mtit2{font-size:17px;font-weight:800;color:var(--t1);margin-bottom:16px}
+.atgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:13px}
+.atb{padding:10px 4px;border-radius:var(--r);background:var(--bg3);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;transition:.2s}
+.atb.on{border-color:var(--gold);background:var(--goldAA)}
+.atb .ico{font-size:19px}
+.atb .nm{font-size:10px;color:var(--t2);font-weight:500;text-align:center}
+.atb.on .nm{color:var(--gold)}
+.livebdg{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;background:rgba(0,229,160,.1);border-radius:6px;font-size:10px;font-weight:600;color:var(--mint);font-family:'DM Sans'}
+.livedot{width:5px;height:5px;border-radius:50%;background:var(--mint);animation:pls 1.5s infinite}
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--bg5);border:1px solid var(--border);border-radius:50px;padding:10px 20px;font-size:13px;font-weight:500;color:var(--t1);opacity:0;transition:.3s;pointer-events:none;white-space:nowrap;z-index:999}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.ldots{display:flex;gap:5px;justify-content:center;padding:8px 0}
+.ldots span{width:6px;height:6px;background:var(--t2);border-radius:50%;animation:bl 1.4s infinite both}
+.ldots span:nth-child(2){animation-delay:.2s}
+.ldots span:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,80%,100%{opacity:.3}40%{opacity:1}}
+::-webkit-scrollbar{display:none}
+</style>
+</head>
+<body class="fa">
+<div class="bg-mesh"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<!-- LANGUAGE SELECT -->
+<div class="screen active" id="ls">
+  <div class="lw">
+    <div class="ll">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+        <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="#000" stroke-width="2" fill="rgba(0,0,0,.15)"/>
+        <circle cx="18" cy="18" r="3.5" fill="#000"/>
+        <path d="M18 3V18M18 18L31 10.5M18 18L5 10.5M18 18L31 25.5M18 18L5 25.5M18 18V33" stroke="#000" stroke-width="1.2" opacity=".5"/>
+      </svg>
+    </div>
+    <div class="lt">NEXUS</div>
+    <div class="ls2">AI FINANCIAL PLATFORM</div>
+    <div class="lhint">Choose your language / زبان خود را انتخاب کنید</div>
+    <div class="lcards">
+      <div class="lcard" onclick="setLang('fa')">
+        <div class="lflag">🇮🇷</div>
+        <div class="lname" style="font-family:'Vazirmatn'">فارسی</div>
+        <div class="lnat">Persian</div>
+      </div>
+      <div class="lcard" onclick="setLang('en')">
+        <div class="lflag">🌐</div>
+        <div class="lname" style="font-family:'DM Sans'">English</div>
+        <div class="lnat">International</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ONBOARDING -->
+<div class="screen" id="obs">
+  <div class="obw">
+    <div class="obh">
+      <div class="obe">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 2L25 8.5V19.5L14 26L3 19.5V8.5L14 2Z" stroke="#000" stroke-width="1.8" fill="rgba(0,0,0,.15)"/><circle cx="14" cy="14" r="3" fill="#000"/></svg>
+      </div>
+      <div class="obbrand">NEXUS</div>
+      <div class="obtag"><span data-fa>پلتفرم مالی هوشمند</span><span data-en>AI FINANCIAL PLATFORM</span></div>
+    </div>
+    <div class="obprog"><div class="od active" id="d1"></div><div class="od" id="d2"></div><div class="od" id="d3"></div></div>
+    <div class="obb">
+      <!-- step1 -->
+      <div class="obs on" id="ob1">
+        <div class="onum"><span data-fa>مرحله ۱ از ۳</span><span data-en>STEP 1 OF 3</span></div>
+        <div class="otit"><span data-fa>پروفایل مالی</span><span data-en>Financial Profile</span></div>
+        <div class="odesc"><span data-fa>NEXUS با این اطلاعات تحلیل دقیق‌تری ارائه می‌دهد</span><span data-en>NEXUS uses this to deliver precise AI financial analysis</span></div>
+        <div class="fld"><div class="flbl"><span data-fa>نام</span><span data-en>Your Name</span></div><input id="fn" type="text" placeholder="Ali / علی"></div>
+        <div class="fld"><div class="flbl"><span data-fa>درآمد ماهانه (تومان)</span><span data-en>Monthly Income (Toman)</span></div><input id="fi" type="number" inputmode="numeric" placeholder="25000000"></div>
+        <div class="fld"><div class="flbl"><span data-fa>هزینه ماهانه (تومان)</span><span data-en>Monthly Expenses (Toman)</span></div><input id="fe" type="number" inputmode="numeric" placeholder="15000000"></div>
+      </div>
+      <!-- step2 -->
+      <div class="obs" id="ob2">
+        <div class="onum"><span data-fa>مرحله ۲ از ۳</span><span data-en>STEP 2 OF 3</span></div>
+        <div class="otit"><span data-fa>بانک‌های من</span><span data-en>My Banks</span></div>
+        <div class="odesc"><span data-fa>بانک‌هایی که حساب دارید را انتخاب کنید</span><span data-en>Select banks where you hold accounts</span></div>
+        <div class="bkg">
+          <div class="bb" onclick="this.classList.toggle('on')"><div class="bico" style="background:linear-gradient(135deg,#1565C0,#0D47A1)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M2 10h20M6 14h2M10 14h4"/></svg></div><div class="bnm"><span data-fa>ملت</span><span data-en>Mellat</span></div></div>
+          <div class="bb" onclick="this.classList.toggle('on')"><div class="bico" style="background:linear-gradient(135deg,#B71C1C,#7F0000)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M2 10h20M6 14h2M10 14h4"/></svg></div><div class="bnm"><span data-fa>ملی</span><span data-en>Melli</span></div></div>
+          <div class="bb" onclick="this.classList.toggle('on')"><div class="bico" style="background:linear-gradient(135deg,#1B5E20,#004D00)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M2 10h20M6 14h2M10 14h4"/></svg></div><div class="bnm"><span data-fa>صادرات</span><span data-en>Saderat</span></div></div>
+          <div class="bb" onclick="this.classList.toggle('on')"><div class="bico" style="background:linear-gradient(135deg,#E65100,#BF360C)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M2 10h20M6 14h2M10 14h4"/></svg></div><div class="bnm"><span data-fa>تجارت</span><span data-en>Tejarat</span></div></div>
+          <div class="bb" onclick="this.classList.toggle('on')"><div class="bico" style="background:linear-gradient(135deg,#4A148C,#311B92)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M2 10h20M6 14h2M10 14h4"/></svg></div><div class="bnm"><span data-fa>پاسارگاد</span><span data-en>Pasargad</span></div></div>
+          <div class="bb" onclick="this.classList.toggle('on')"><div class="bico" style="background:linear-gradient(135deg,#006064,#004D40)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M2 10h20M6 14h2M10 14h4"/></svg></div><div class="bnm"><span data-fa>پارسیان</span><span data-en>Parsian</span></div></div>
+        </div>
+      </div>
+      <!-- step3 -->
+      <div class="obs" id="ob3">
+        <div class="onum"><span data-fa>مرحله ۳ از ۳</span><span data-en>STEP 3 OF 3</span></div>
+        <div class="otit"><span data-fa>دارایی‌های اولیه</span><span data-en>Initial Assets</span></div>
+        <div class="odesc"><span data-fa>قیمت ارز و رمزارز به‌صورت زنده دریافت می‌شود</span><span data-en>Crypto & forex prices are fetched live automatically</span></div>
+        <div class="fld"><div class="flbl"><span data-fa>موجودی تومانی</span><span data-en>Cash Balance (Toman)</span></div><input id="oirt" type="number" inputmode="numeric" placeholder="50000000"></div>
+        <div class="twoc">
+          <div class="fld"><div class="flbl">USD $</div><input id="ousd" type="number" inputmode="decimal" placeholder="0"></div>
+          <div class="fld"><div class="flbl">EUR €</div><input id="oeur" type="number" inputmode="decimal" placeholder="0"></div>
+        </div>
+        <div class="twoc">
+          <div class="fld"><div class="flbl">Bitcoin ₿</div><input id="obtc" type="number" inputmode="decimal" placeholder="0.000" step="0.001"></div>
+          <div class="fld"><div class="flbl">Ethereum Ξ</div><input id="oeth" type="number" inputmode="decimal" placeholder="0.00" step="0.01"></div>
+        </div>
+        <div class="fld"><div class="flbl"><span data-fa>طلا / ملک / سایر (تومان)</span><span data-en>Gold / Property / Other (Toman)</span></div><input id="oother" type="number" inputmode="numeric" placeholder="0"></div>
+      </div>
+    </div>
+  </div>
+  <div class="obf">
+    <button class="btnb" id="obbk" onclick="obBack()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="btnx" id="obnx" onclick="obNext()"><span data-fa>ادامه</span><span data-en>Continue</span></button>
+  </div>
+</div>
+
+<!-- ASSET MODAL -->
+<div class="mov" id="amod">
+  <div class="msh">
+    <div class="mhdl"></div>
+    <div class="mtit2"><span data-fa>افزودن دارایی</span><span data-en>Add Asset</span></div>
+    <div class="atgrid">
+      <div class="atb on" onclick="selAt(this,'🏠','re')"><div class="ico">🏠</div><div class="nm"><span data-fa>ملک</span><span data-en>Property</span></div></div>
+      <div class="atb" onclick="selAt(this,'🚗','ve')"><div class="ico">🚗</div><div class="nm"><span data-fa>خودرو</span><span data-en>Vehicle</span></div></div>
+      <div class="atb" onclick="selAt(this,'💎','jw')"><div class="ico">💎</div><div class="nm"><span data-fa>طلا</span><span data-en>Gold</span></div></div>
+      <div class="atb" onclick="selAt(this,'₿','cr')"><div class="ico">₿</div><div class="nm"><span data-fa>رمزارز</span><span data-en>Crypto</span></div></div>
+      <div class="atb" onclick="selAt(this,'💵','fx')"><div class="ico">💵</div><div class="nm"><span data-fa>ارز</span><span data-en>Forex</span></div></div>
+      <div class="atb" onclick="selAt(this,'📈','st')"><div class="ico">📈</div><div class="nm"><span data-fa>سهام</span><span data-en>Stocks</span></div></div>
+      <div class="atb" onclick="selAt(this,'🏦','dp')"><div class="ico">🏦</div><div class="nm"><span data-fa>سپرده</span><span data-en>Deposit</span></div></div>
+      <div class="atb" onclick="selAt(this,'💰','cs')"><div class="ico">💰</div><div class="nm"><span data-fa>نقد</span><span data-en>Cash</span></div></div>
+    </div>
+    <div id="acs" style="display:none">
+      <div class="twoc">
+        <div class="fld"><div class="flbl">BTC ₿</div><input id="abtc" type="number" inputmode="decimal" placeholder="0.000" step="0.001"></div>
+        <div class="fld"><div class="flbl">ETH Ξ</div><input id="aeth" type="number" inputmode="decimal" placeholder="0.00" step="0.01"></div>
+      </div>
+    </div>
+    <div id="afs" style="display:none">
+      <div class="twoc">
+        <div class="fld"><div class="flbl">USD $</div><input id="ausd" type="number" inputmode="decimal" placeholder="0"></div>
+        <div class="fld"><div class="flbl">EUR €</div><input id="aeur" type="number" inputmode="decimal" placeholder="0"></div>
+      </div>
+    </div>
+    <div id="afts">
+      <div class="fld"><div class="flbl"><span data-fa>ارزش (تومان)</span><span data-en>Value (Toman)</span></div><input id="aval" type="number" inputmode="numeric" placeholder="0"></div>
+      <div class="fld"><div class="flbl"><span data-fa>توضیح</span><span data-en>Description</span></div><input id="adesc" type="text" placeholder="e.g. Tehran Apt / آپارتمان"></div>
+    </div>
+    <button class="btnx" onclick="saveAsset()"><span data-fa>ذخیره دارایی</span><span data-en>Save Asset</span></button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div class="screen" id="apps">
+  <div class="apgs">
+    <!-- HOME -->
+    <div class="tp on" id="pg-home">
+      <div class="topbar">
+        <div><div class="tgr" id="tgr"><span data-fa>خوش آمدید 👋</span><span data-en>Welcome back 👋</span></div><div class="tnm" id="apnm">NEXUS</div></div>
+        <div class="trgt">
+          <div class="ltgl" id="lbtn" onclick="toggleLang()">EN</div>
+          <div class="tib"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--t2)" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="ndot"></div></div>
+          <div class="tav" id="av1">N</div>
+        </div>
+      </div>
+      <div class="bc">
+        <div class="bcsh"></div><div class="bcgr"></div>
+        <div class="bctag"><div class="bcp"></div><span data-fa>موجودی کل</span><span data-en>Total Net Worth</span></div>
+        <div class="bcamt" id="htot">0 <span class="bccurr" data-fa>تومان</span><span class="bccurr" data-en>IRR</span></div>
+        <div class="bcchg" id="hchg">↑ —</div>
+        <div class="bcdiv"></div>
+        <div class="bcsts">
+          <div class="bcst"><div class="lbl"><span data-fa>درآمد</span><span data-en>Income</span></div><div class="val" id="hinc" style="color:var(--mint)">—</div></div>
+          <div class="bcst"><div class="lbl"><span data-fa>هزینه</span><span data-en>Expenses</span></div><div class="val" id="hexp" style="color:var(--rose)">—</div></div>
+          <div class="bcst"><div class="lbl"><span data-fa>پس‌انداز</span><span data-en>Savings</span></div><div class="val" id="hsav" style="color:var(--gold)">—</div></div>
+        </div>
+      </div>
+      <div class="qar">
+        <div class="qab"><div class="qai"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div><div class="qal"><span data-fa>انتقال</span><span data-en>Send</span></div></div>
+        <div class="qab"><div class="qai"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><div class="qal"><span data-fa>پرداخت</span><span data-en>Pay</span></div></div>
+        <div class="qab"><div class="qai"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--sky)" stroke-width="1.8"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="qal"><span data-fa>شارژ</span><span data-en>Top Up</span></div></div>
+        <div class="qab"><div class="qai"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div><div class="qal"><span data-fa>برداشت</span><span data-en>Withdraw</span></div></div>
+        <div class="qab"><div class="qai"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="qal"><span data-fa>تاریخچه</span><span data-en>History</span></div></div>
+      </div>
+      <div class="sechdr"><div class="sectit"><span data-fa>✦ هوش مصنوعی مالی</span><span data-en>✦ AI Financial Insights</span></div></div>
+      <div class="insc" id="hins"></div>
+    </div>
+
+    <!-- ACCOUNTS -->
+    <div class="tp" id="pg-accounts">
+      <div class="topbar">
+        <div><div class="tgr"><span data-fa>مدیریت حساب</span><span data-en>Account Management</span></div><div class="tnm"><span data-fa>حساب‌های بانکی</span><span data-en>Bank Accounts</span></div></div>
+        <div class="trgt"><div class="tav" id="av2">N</div></div>
+      </div>
+      <div id="acclist"></div>
+    </div>
+
+    <!-- WEALTH -->
+    <div class="tp" id="pg-wealth">
+      <div class="topbar">
+        <div><div class="tgr"><span data-fa>سبد دارایی</span><span data-en>Portfolio</span></div><div class="tnm"><span data-fa>ثروت من</span><span data-en>My Wealth</span></div></div>
+        <div class="trgt"><div class="livebdg"><div class="livedot"></div>LIVE</div><div class="tav" id="av3">N</div></div>
+      </div>
+      <div class="nwh"><div class="nwl"><span data-fa>ارزش خالص کل</span><span data-en>Total Net Worth</span></div><div class="nwv" id="nwv">—</div><div class="nws" id="nws">—</div></div>
+      <div class="sechdr" style="margin-bottom:7px"><div class="sectit"><span data-fa>قیمت زنده</span><span data-en>Live Prices</span></div><div class="secmr" onclick="fetchPrices()"><span data-fa>↻ بروز</span><span data-en>↻ Refresh</span></div></div>
+      <div class="tickr" id="tickr"><div class="tc"><div class="ldots"><span></span><span></span><span></span></div></div></div>
+      <div class="sechdr"><div class="sectit"><span data-fa>دارایی‌ها</span><span data-en>My Assets</span></div></div>
+      <div class="agrid" id="agrid"></div>
+      <button class="addbtn" onclick="openMod()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span data-fa>افزودن دارایی</span><span data-en>Add Asset</span>
+      </button>
+    </div>
+
+    <!-- INSIGHTS -->
+    <div class="tp" id="pg-insights">
+      <div class="topbar">
+        <div><div class="tgr"><span data-fa>تحلیل هوشمند</span><span data-en>Smart Analytics</span></div><div class="tnm"><span data-fa>گزارش مالی</span><span data-en>Financial Report</span></div></div>
+        <div class="trgt"><div class="tav" id="av4">N</div></div>
+      </div>
+      <div class="kgrid">
+        <div class="kcard"><div class="klbl"><span data-fa>نرخ پس‌انداز</span><span data-en>Savings Rate</span></div><div class="kval" id="ksr" style="color:var(--mint)">—</div><div class="ksub"><span data-fa>هدف ۳۰٪+</span><span data-en>Target 30%+</span></div></div>
+        <div class="kcard"><div class="klbl"><span data-fa>نرخ هزینه</span><span data-en>Expense Ratio</span></div><div class="kval" id="ker" style="color:var(--rose)">—</div><div class="ksub"><span data-fa>از درآمد</span><span data-en>of income</span></div></div>
+        <div class="kcard"><div class="klbl"><span data-fa>نسبت DTI</span><span data-en>Debt-to-Income</span></div><div class="kval" id="kdti" style="color:var(--gold)">0%</div><div class="ksub"><span data-fa>مطلوب زیر ۳۵٪</span><span data-en>Ideal below 35%</span></div></div>
+        <div class="kcard"><div class="klbl"><span data-fa>امتیاز مالی</span><span data-en>Health Score</span></div><div class="kval" id="ksc" style="color:var(--violet)">—</div><div class="ksub"><span data-fa>از ۱۰۰</span><span data-en>out of 100</span></div></div>
+      </div>
+      <div class="chcard">
+        <div class="chtit"><span data-fa>درآمد در برابر هزینه</span><span data-en>Income vs Expenses</span></div>
+        <div class="barw" id="barchart"></div>
+        <div style="display:flex;gap:13px;margin-top:8px">
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--t2)"><div style="width:8px;height:8px;border-radius:2px;background:var(--gold)"></div><span data-fa>درآمد</span><span data-en>Income</span></div>
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--t2)"><div style="width:8px;height:8px;border-radius:2px;background:var(--rose)"></div><span data-fa>هزینه</span><span data-en>Expenses</span></div>
+        </div>
+      </div>
+      <div class="chcard">
+        <div class="chtit"><span data-fa>توزیع هزینه‌ها</span><span data-en>Expense Breakdown</span></div>
+        <div class="dnw">
+          <svg width="104" height="104" viewBox="0 0 104 104" style="flex-shrink:0">
+            <circle cx="52" cy="52" r="39" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="11"/>
+            <circle id="dc1" cx="52" cy="52" r="39" fill="none" stroke="#F5C842" stroke-width="11" stroke-dasharray="0 245" transform="rotate(-90 52 52)"/>
+            <circle id="dc2" cx="52" cy="52" r="39" fill="none" stroke="#00E5A0" stroke-width="11" stroke-dasharray="0 245" transform="rotate(-90 52 52)"/>
+            <circle id="dc3" cx="52" cy="52" r="39" fill="none" stroke="#2196F3" stroke-width="11" stroke-dasharray="0 245" transform="rotate(-90 52 52)"/>
+            <circle id="dc4" cx="52" cy="52" r="39" fill="none" stroke="#9D8FFF" stroke-width="11" stroke-dasharray="0 245" transform="rotate(-90 52 52)"/>
+            <circle id="dc5" cx="52" cy="52" r="39" fill="none" stroke="#FF4D6D" stroke-width="11" stroke-dasharray="0 245" transform="rotate(-90 52 52)"/>
+          </svg>
+          <div class="dleg" id="dleg"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MARKET -->
+    <div class="tp" id="pg-market">
+      <div class="topbar">
+        <div><div class="tgr"><span data-fa>بازار هوشمند</span><span data-en>Smart Market</span></div><div class="tnm"><span data-fa>پیشنهادهای AI</span><span data-en>AI Recommendations</span></div></div>
+        <div class="trgt"><div class="tav" id="av5">N</div></div>
+      </div>
+      <!-- AI Deep Card -->
+      <div class="aidp">
+        <div class="aibdg">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <span data-fa>تحلیل عمیق هوش مصنوعی</span><span data-en>AI Deep Analysis</span>
+        </div>
+        <div class="airat" id="airat"></div>
+        <div id="airecs"></div>
+      </div>
+      <div class="sechdr" style="margin-top:5px"><div class="sectit"><span data-fa>فرصت‌های سرمایه‌گذاری</span><span data-en>Investment Opportunities</span></div></div>
+      <div id="mktlist"></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bnav">
+    <div class="ni on" onclick="navTo('home',this)">
+      <div class="nico"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <div class="nlbl"><span data-fa>خانه</span><span data-en>Home</span></div>
+      <div class="npip"></div>
+    </div>
+    <div class="ni" onclick="navTo('accounts',this)">
+      <div class="nico"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M6 14h2M10 14h4"/></svg></div>
+      <div class="nlbl"><span data-fa>حساب‌ها</span><span data-en>Accounts</span></div>
+      <div class="npip"></div>
+    </div>
+    <div class="ni" onclick="navTo('wealth',this)">
+      <div class="nico"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+      <div class="nlbl"><span data-fa>دارایی</span><span data-en>Wealth</span></div>
+      <div class="npip"></div>
+    </div>
+    <div class="ni" onclick="navTo('insights',this)">
+      <div class="nico"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+      <div class="nlbl"><span data-fa>تحلیل</span><span data-en>Insights</span></div>
+      <div class="npip"></div>
+    </div>
+    <div class="ni" onclick="navTo('market',this)">
+      <div class="nico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+      <div class="nlbl"><span data-fa>بازار</span><span data-en>Market</span></div>
+      <div class="npip"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let U={},assets=[],step=1,selType={ico:'🏠',t:'re'},lang='fa';
+let prices={btc:65000,eth:3200,usd:62000,eur:68000};
+
+function setLang(l){
+  lang=l;
+  document.body.className=l;
+  document.documentElement.dir=l==='fa'?'rtl':'ltr';
+  document.documentElement.lang=l;
+  localStorage.setItem('nxlang',l);
+  showScreen('obs');
+}
+function toggleLang(){
+  const nl=lang==='fa'?'en':'fa';
+  lang=nl;
+  document.body.className=nl;
+  document.documentElement.dir=nl==='fa'?'rtl':'ltr';
+  document.getElementById('lbtn').textContent=nl==='fa'?'EN':'فا';
+  localStorage.setItem('nxlang',nl);
+  showToast(nl==='fa'?'زبان فارسی ✓':'English Mode ✓');
+  // re-render
+  recalc();renderIns();renderMkt();renderAcc();renderGrid();
+}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+
+async function fetchPrices(){
+  try{
+    const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd');
+    const d=await r.json();
+    prices.btc=d.bitcoin?.usd||65000;
+    prices.eth=d.ethereum?.usd||3200;
+  }catch(e){}
+  prices.usd=62000;prices.eur=68000;
+  renderTicker();recalc();
+}
+
+function renderTicker(){
+  const items=[
+    {n:'BTC',p:'$'+prices.btc.toLocaleString(),c:'+2.4%',up:true},
+    {n:'ETH',p:'$'+prices.eth.toLocaleString(),c:'+1.8%',up:true},
+    {n:'USD',p:(prices.usd*10).toLocaleString()+'﷼',c:'+0.3%',up:true},
+    {n:'EUR',p:(prices.eur*10).toLocaleString()+'﷼',c:'+0.5%',up:true},
+    {n:'XAU/g',p:'62,000﷼',c:'-0.2%',up:false},
+  ];
+  document.getElementById('tickr').innerHTML=items.map(t=>`<div class="tc"><div class="tnm2">${t.n}</div><div class="tpr">${t.p}</div><div class="tchg ${t.up?'up':'dn'}">${t.c}</div></div>`).join('');
+}
+
+function obNext(){
+  if(step===1){
+    U.name=document.getElementById('fn').value.trim()||(lang==='fa'?'کاربر':'User');
+    U.income=+document.getElementById('fi').value||25000000;
+    U.expense=+document.getElementById('fe').value||15000000;
+    goStep(2);
+  }else if(step===2){goStep(3);}
+  else{
+    const irt=+document.getElementById('oirt').value||0;
+    const usd=+document.getElementById('ousd').value||0;
+    const eur=+document.getElementById('oeur').value||0;
+    const btc=+document.getElementById('obtc').value||0;
+    const eth=+document.getElementById('oeth').value||0;
+    const other=+document.getElementById('oother').value||0;
+    if(irt>0)assets.push({id:Date.now(),ico:'💵',t:'cs',name:lang==='fa'?'موجودی نقد':'Cash',val:irt,qty:0,sym:''});
+    if(usd>0)assets.push({id:Date.now()+1,ico:'💵',t:'fx',name:'USD',val:0,qty:usd,sym:'usd'});
+    if(eur>0)assets.push({id:Date.now()+2,ico:'💶',t:'fx',name:'EUR',val:0,qty:eur,sym:'eur'});
+    if(btc>0)assets.push({id:Date.now()+3,ico:'₿',t:'cr',name:'Bitcoin',val:0,qty:btc,sym:'btc'});
+    if(eth>0)assets.push({id:Date.now()+4,ico:'Ξ',t:'cr',name:'Ethereum',val:0,qty:eth,sym:'eth'});
+    if(other>0)assets.push({id:Date.now()+5,ico:'💎',t:'jw',name:lang==='fa'?'طلا/سایر':'Gold/Other',val:other,qty:0,sym:''});
+    save();launch();
+  }
+}
+function obBack(){if(step>1)goStep(step-1);}
+function goStep(n){
+  document.getElementById('ob'+step).classList.remove('on');
+  document.getElementById('d'+step).className='od done';
+  step=n;
+  document.getElementById('ob'+n).classList.add('on');
+  document.getElementById('d'+n).className='od active';
+  document.getElementById('obbk').style.display=n>1?'flex':'none';
+  const btn=document.getElementById('obnx');
+  const fa=btn.querySelector('[data-fa]');
+  const en=btn.querySelector('[data-en]');
+  if(fa)fa.textContent=n===3?'شروع NEXUS ✦':'ادامه';
+  if(en)en.textContent=n===3?'Start NEXUS ✦':'Continue';
+}
+
+function selAt(el,ico,t){
+  document.querySelectorAll('.atb').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');selType={ico,t};
+  document.getElementById('acs').style.display=t==='cr'?'block':'none';
+  document.getElementById('afs').style.display=t==='fx'?'block':'none';
+  document.getElementById('afts').style.display=(t==='cr'||t==='fx')?'none':'block';
+}
+function openMod(){
+  selType={ico:'🏠',t:'re'};
+  ['abtc','aeth','ausd','aeur','aval','adesc'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.querySelectorAll('.atb').forEach((b,i)=>{b.classList.toggle('on',i===0)});
+  document.getElementById('acs').style.display='none';
+  document.getElementById('afs').style.display='none';
+  document.getElementById('afts').style.display='block';
+  document.getElementById('amod').classList.add('open');
+}
+function closeMod(){document.getElementById('amod').classList.remove('open');}
+function saveAsset(){
+  const {ico,t}=selType;
+  if(t==='cr'){
+    const b=+document.getElementById('abtc').value||0;
+    const e=+document.getElementById('aeth').value||0;
+    if(b>0)assets.push({id:Date.now(),ico:'₿',t:'cr',name:'Bitcoin',val:0,qty:b,sym:'btc'});
+    if(e>0)assets.push({id:Date.now()+1,ico:'Ξ',t:'cr',name:'Ethereum',val:0,qty:e,sym:'eth'});
+  }else if(t==='fx'){
+    const u=+document.getElementById('ausd').value||0;
+    const eu=+document.getElementById('aeur').value||0;
+    if(u>0)assets.push({id:Date.now(),ico:'💵',t:'fx',name:'USD',val:0,qty:u,sym:'usd'});
+    if(eu>0)assets.push({id:Date.now()+1,ico:'💶',t:'fx',name:'EUR',val:0,qty:eu,sym:'eur'});
+  }else{
+    const v=+document.getElementById('aval').value||0;
+    const d=document.getElementById('adesc').value||(lang==='fa'?'دارایی':'Asset');
+    assets.push({id:Date.now(),ico,t,name:d,val:v,qty:0,sym:''});
+  }
+  save();closeMod();recalc();renderGrid();
+  showToast(lang==='fa'?'دارایی ذخیره شد ✓':'Asset saved ✓');
+}
+function delAsset(id){
+  assets=assets.filter(a=>a.id!==id);save();recalc();renderGrid();
+  showToast(lang==='fa'?'حذف شد':'Removed');
+}
+
+function getVal(a){
+  if(a.sym==='btc')return a.qty*prices.btc*prices.usd*10;
+  if(a.sym==='eth')return a.qty*prices.eth*prices.usd*10;
+  if(a.sym==='usd')return a.qty*prices.usd*10;
+  if(a.sym==='eur')return a.qty*prices.eur*10;
+  return a.val;
+}
+function totalWealth(){return assets.reduce((s,a)=>s+getVal(a),0);}
+function calcScore(){
+  const sr=(U.income-U.expense)/U.income;
+  const tw=totalWealth();
+  const mo=tw/(U.expense||1);
+  let sc=Math.min(40,sr*100)+Math.min(30,mo*2)+(assets.length>=3?15:assets.length*5)+(U.income>30e6?15:10);
+  return Math.max(0,Math.min(100,Math.round(sc)));
+}
+function fmt(n){return n>=1e9?(n/1e9).toFixed(1)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':Math.round(n).toLocaleString();}
+
+function recalc(){
+  const tw=totalWealth();
+  const save=U.income-U.expense;
+  const sr=U.income>0?Math.round((save/U.income)*100):0;
+  const er=U.income>0?Math.round((U.expense/U.income)*100):0;
+  const sc=calcScore();
+  const mo=tw>0&&U.expense>0?Math.round(tw/U.expense):0;
+  document.getElementById('htot').innerHTML=fmt(tw)+` <span class="bccurr" data-fa>تومان</span><span class="bccurr" data-en>IRR</span>`;
+  document.querySelectorAll('[data-fa],[data-en]').forEach(el=>{el.style.display=(el.dataset.fa&&lang==='fa')||(el.dataset.en&&lang==='en')?'inline':'none'});
+  document.getElementById('hinc').textContent=fmt(U.income);
+  document.getElementById('hexp').textContent=fmt(U.expense);
+  document.getElementById('hsav').textContent=fmt(Math.max(0,save));
+  document.getElementById('hchg').textContent=`↑ ${sr}% ${lang==='fa'?'پس‌انداز':'savings'}`;
+  document.getElementById('nwv').textContent=fmt(tw);
+  document.getElementById('nws').textContent=lang==='fa'?`${assets.length} دارایی`:`${assets.length} assets`;
+  document.getElementById('ksr').textContent=sr+'%';
+  document.getElementById('ker').textContent=er+'%';
+  document.getElementById('ksc').textContent=sc+'/100';
+  renderBar();renderDonut();renderIns();
+}
+
+function renderBar(){
+  const ml=lang==='fa'?['فرو','ارد','خرد','تیر','مرد','شهر']:['Jan','Feb','Mar','Apr','May','Jun'];
+  const max=Math.max(U.income,U.expense)*1.1;
+  document.getElementById('barchart').innerHTML=ml.map(m=>{
+    const ih=Math.round((U.income*(0.88+Math.random()*.24))/max*70);
+    const eh=Math.round((U.expense*(0.85+Math.random()*.25))/max*70);
+    return `<div class="bgrp"><div class="bar" style="height:${ih}px;background:linear-gradient(to top,var(--gold),rgba(245,200,66,.5))"></div><div class="bar" style="height:${eh}px;background:linear-gradient(to top,var(--rose),rgba(255,77,109,.5))"></div></div>`;
+  }).join('');
+}
+function renderDonut(){
+  const cats=lang==='fa'?
+    [['مسکن','#F5C842',.30],['خوراک','#00E5A0',.25],['حمل‌نقل','#2196F3',.15],['سرگرمی','#9D8FFF',.15],['سایر','#FF4D6D',.15]]:
+    [['Housing','#F5C842',.30],['Food','#00E5A0',.25],['Transport','#2196F3',.15],['Entertainment','#9D8FFF',.15],['Other','#FF4D6D',.15]];
+  const circ=245;let off=0;
+  cats.forEach(([n,c,p],i)=>{
+    const len=p*circ;
+    const el=document.getElementById('dc'+(i+1));
+    if(el){el.style.strokeDasharray=`${len} ${circ}`;el.style.strokeDashoffset=-off;el.style.stroke=c;}
+    off+=len;
+  });
+  document.getElementById('dleg').innerHTML=cats.map(([n,c,p])=>`<div class="legr"><div class="legd" style="background:${c}"></div>${n} <span style="color:var(--t1);font-weight:700;font-family:'DM Sans'">${Math.round(p*100)}%</span></div>`).join('');
+}
+
+function renderGrid(){
+  const cols=['var(--gold)','var(--mint)','var(--sky)','var(--violet)','var(--orange)','var(--rose)'];
+  const bgs=['var(--goldAA)','var(--mintA)','var(--skyA)','var(--violetA)','rgba(255,112,67,.08)','var(--roseA)'];
+  document.getElementById('agrid').innerHTML=assets.map((a,i)=>{
+    const v=getVal(a);
+    const sub=a.qty>0?`${a.qty} ${a.sym.toUpperCase()}`:'';
+    return `<div class="acard"><div class="adel" onclick="delAsset(${a.id})">✕</div><div class="aico" style="background:${bgs[i%bgs.length]}"><span style="font-size:21px">${a.ico}</span></div><div class="atyp">${a.name}</div><div class="aval" style="color:${cols[i%cols.length]}">${fmt(v)}</div>${sub?`<div class="asub">${sub}</div>`:''}</div>`;
+  }).join('');
+}
+
+function renderAcc(){
+  const bks=[...document.querySelectorAll('.bb.on')].map(b=>b.querySelector('.bnm [data-fa]')?.textContent||b.querySelector('.bnm [data-en]')?.textContent||'Bank');
+  const used=bks.length>0?bks:(lang==='fa'?['ملت','ملی']:['Mellat','Melli']);
+  const clrs=['#1565C0','#B71C1C','#1B5E20','#E65100','#4A148C','#006064'];
+  document.getElementById('acclist').innerHTML=used.map((b,i)=>{
+    const bal=Math.round(U.income*(0.9+Math.random()*1.4));
+    const txs=lang==='fa'?
+      [['🛒','خرید آنلاین','-580K','2d'],['💸','انتقال وجه','+2.1M','5d'],['🏪','سوپرمارکت','-320K','7d']]:
+      [['🛒','Online Purchase','-580K','2d'],['💸','Transfer','+2.1M','5d'],['🏪','Supermarket','-320K','7d']];
+    return `<div class="accard"><div class="achdr"><div class="aclogo" style="background:${clrs[i%clrs.length]}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M2 10h20M6 14h2M10 14h4"/></svg></div><div class="acinfo"><div class="nm">${b}</div><div class="nu">6037-**** ****-${1000+i*1111}</div></div><div class="acbal">${fmt(bal)}</div></div><div class="actxns">${txs.map(([ic,d,a,dt])=>`<div class="txr"><div class="txl"><div class="txic">${ic}</div><div><div class="txd">${d}</div><div class="txdt">${dt} ago</div></div></div><div class="txam ${a.startsWith('+')?'pos':'neg'}">${a}</div></div>`).join('')}</div></div>`;
+  }).join('');
+}
+
+function renderIns(){
+  const sr=U.income>0?Math.round(((U.income-U.expense)/U.income)*100):0;
+  const sc=calcScore();
+  const tw=totalWealth();
+  const mo=tw>0&&U.expense>0?Math.round(tw/U.expense):0;
+  const fa=lang==='fa';
+  const ins=[
+    {ico:'📊',bdg:fa?'نسبت DTI':'DTI Ratio',bc:'var(--sky)',bb:'var(--skyA)',tit:fa?'نسبت بدهی به درآمد شما ایده‌آل است':'Your Debt-to-Income ratio is ideal',body:fa?`DTI شما ۰٪ است — کمتر از استاندارد ۳۵٪. ظرفیت وام‌گیری: ${fmt(U.income*0.35)}/ماه`:`DTI 0% — well below 35%. Max loan capacity: ${fmt(U.income*0.35)}/mo`,urg:'low'},
+    sr<20?{ico:'⚠️',bdg:fa?'هشدار':'Warning',bc:'var(--rose)',bb:'var(--roseA)',tit:fa?`نرخ پس‌انداز ${sr}٪ پایین است`:`Savings rate ${sr}% is low`,body:fa?'هدف ۳۰٪ درآمد. کاهش ۱۰٪ هزینه، پس‌انداز را ۲ برابر می‌کند.':'Target 30% income. Cutting expenses 10% can double your savings.',urg:'high'}:
+    {ico:'✅',bdg:fa?'عالی':'Excellent',bc:'var(--mint)',bb:'var(--mintA)',tit:fa?`نرخ پس‌انداز ${sr}٪ — خوب!`:`${sr}% savings rate — well done!`,body:fa?'در مسیر درستی هستید. سرمایه‌گذاری مازاد پیشنهاد می‌شود.':'On track. Consider investing your surplus.',urg:'low'},
+    {ico:'🛡️',bdg:fa?'صندوق اضطراری':'Emergency Fund',bc:'var(--gold)',bb:'var(--goldAA)',tit:fa?`${mo} ماه پوشش اضطراری`:`${mo}-month emergency coverage`,body:fa?`استاندارد: ۶ ماه. ${mo>=6?'✓ وضعیت مناسب':'⚠ نیاز به تقویت دارید'}`:`Standard: 6 months. ${mo>=6?'✓ You are covered':'⚠ Build this up'}`,urg:mo>=6?'low':'med'},
+    {ico:'🏆',bdg:fa?'امتیاز مالی':'Health Score',bc:'var(--violet)',bb:'var(--violetA)',tit:fa?`امتیاز سلامت مالی: ${sc}/100`:`Financial health score: ${sc}/100`,body:fa?`${sc>=70?'وضعیت عالی.':sc>=50?'وضعیت خوب، قابل بهبود.':'نیاز به برنامه‌ریزی دارید.'} تنوع دارایی را در نظر بگیرید.`:`${sc>=70?'Excellent.':sc>=50?'Good, room to improve.':'Needs attention.'} Consider diversifying.`,urg:sc>=70?'low':sc>=50?'med':'high'},
+  ];
+  document.getElementById('hins').innerHTML=ins.map(c=>`<div class="icard ${c.urg==='high'?'ihigh':c.urg==='med'?'imed':'ilow'}"><div class="iico">${c.ico}</div><div class="ibdg" style="color:${c.bc};background:${c.bb}">${c.bdg}</div><div class="itit">${c.tit}</div><div class="ibdy">${c.body}</div></div>`).join('');
+}
+
+function renderMkt(){
+  const fa=lang==='fa';
+  const sc=calcScore();
+  const sr=U.income>0?Math.round(((U.income-U.expense)/U.income)*100):0;
+  const save=Math.max(0,U.income-U.expense);
+  const mo=totalWealth()>0&&U.expense>0?Math.round(totalWealth()/U.expense):0;
+
+  document.getElementById('airat').innerHTML=[
+    {l:fa?'DTI بدهی به درآمد':'Debt-to-Income',v:'0%',n:fa?'✓ ایده‌آل (زیر ۳۵٪)':'✓ Ideal (below 35%)',c:'var(--mint)'},
+    {l:fa?'نرخ پس‌انداز':'Savings Rate',v:sr+'%',n:sr>=20?(fa?'✓ خوب':'✓ Good'):(fa?'⚠ کم':'⚠ Low'),c:sr>=20?'var(--mint)':'var(--rose)'},
+    {l:fa?'پوشش اضطراری':'Emergency Cover',v:mo+'mo',n:mo>=6?(fa?'✓ کافی':'✓ Adequate'):(fa?'⚠ ناکافی':'⚠ Insufficient'),c:mo>=6?'var(--mint)':'var(--gold)'},
+    {l:fa?'امتیاز مالی':'Health Score',v:sc+'/100',n:sc>=70?(fa?'✓ عالی':'✓ Excellent'):(fa?'قابل بهبود':'Needs work'),c:sc>=70?'var(--violet)':'var(--gold)'},
+  ].map(r=>`<div class="airw"><div class="rl">${r.l}</div><div class="rv" style="color:${r.c}">${r.v}</div><div class="rn">${r.n}</div></div>`).join('');
+
+  const recs=[];
+  if(sr<30)recs.push({i:'💡',t:fa?`<strong>بهینه‌سازی پس‌انداز:</strong> کاهش ۱۰٪ هزینه = ${fmt(U.expense*.1)} تومان پس‌انداز اضافی ماهانه`:`<strong>Savings boost:</strong> Cut 10% expenses = ${fmt(U.expense*.1)} Toman extra/month`});
+  if(assets.length<3)recs.push({i:'📊',t:fa?'<strong>تنوع دارایی:</strong> اضافه‌کردن رمزارز یا طلا ریسک کلی را کاهش می‌دهد':'<strong>Diversify:</strong> Adding crypto or gold reduces concentration risk'});
+  recs.push({i:'🏦',t:fa?`<strong>ظرفیت وام:</strong> با DTI صفر، ظرفیت وام‌گیری شما ${fmt(U.income*.35)} تومان/ماه است`:`<strong>Loan capacity:</strong> With 0% DTI, you can service up to ${fmt(U.income*.35)} Toman/month`});
+  recs.push({i:'📈',t:fa?`<strong>سرمایه‌گذاری توصیه شده:</strong> با امتیاز ${sc}/100، تخصیص ۲۰٪ پرتفوی به بورس مناسب است`:`<strong>Investment advice:</strong> Score ${sc}/100 — allocate 20% to equities`});
+  document.getElementById('airecs').innerHTML=recs.map(r=>`<div class="airec"><div class="airico">${r.i}</div><div class="airtx">${r.t}</div></div>`).join('');
+
+  const prods=[
+    {ico:'₿',ic:'#F7931A',bg:'rgba(247,147,26,.12)',bdg:fa?'ریسک بالا':'High Risk',bc:'var(--rose)',tit:fa?'بیتکوین — DCA ماهانه':'Bitcoin — Monthly DCA',cat:fa?'رمزارز':'Cryptocurrency',desc:fa?`قیمت لحظه‌ای: $${prices.btc.toLocaleString()}. AI پیشنهاد: ${fmt(save*.1)} تومان (۱۰٪ پس‌انداز) ماهانه خریداری کنید.`:`Live price: $${prices.btc.toLocaleString()}. AI suggests: ${fmt(save*.1)} Toman (10% savings) monthly DCA.`,sts:[{v:'BTC',l:'Asset'},{v:'+124%',l:'1Y'},{v:'10%',l:fa?'تخصیص':'Alloc'}],cta:fa?'شروع خرید':'Start Buying',ctc:'#000',ctbg:'#F7931A'},
+    {ico:'Ξ',ic:'#627EEA',bg:'rgba(98,126,234,.12)',bdg:fa?'ریسک متوسط':'Medium Risk',bc:'var(--sky)',tit:fa?'اتریوم — رشد بلندمدت':'Ethereum — Long-term Growth',cat:fa?'رمزارز':'Cryptocurrency',desc:fa?`قیمت لحظه‌ای: $${prices.eth.toLocaleString()}. مناسب افق ۲+ ساله. پلتفرم پیشرو قراردادهای هوشمند.`:`Live: $${prices.eth.toLocaleString()}. Ideal for 2+ year horizon. Leading smart contract platform.`,sts:[{v:'ETH',l:'Asset'},{v:'+65%',l:'1Y'},{v:'8%',l:fa?'تخصیص':'Alloc'}],cta:fa?'سرمایه‌گذاری':'Invest',ctc:'#fff',ctbg:'#627EEA'},
+    {ico:'🥇',ic:'var(--gold)',bg:'var(--goldAA)',bdg:fa?'ریسک کم':'Low Risk',bc:'var(--gold)',tit:fa?'سکه طلا — سپر تورمی':'Gold Coin — Inflation Hedge',cat:fa?'طلا':'Gold',desc:fa?`در شرایط تورم ایران، طلا بهترین محافظ ارزش است. پیشنهاد AI: ۲۰٪ پرتفوی.`:`Best hedge in Iran's inflation environment. AI suggests 20% portfolio allocation.`,sts:[{v:'30-40%',l:fa?'بازده سالانه':'Annual'},{v:fa?'کم':'Low',l:fa?'ریسک':'Risk'},{v:'XAU',l:'Symbol'}],cta:fa?'خرید سکه':'Buy Gold',ctc:'#000',ctbg:'var(--gold)'},
+    {ico:'📈',ic:'var(--violet)',bg:'var(--violetA)',bdg:fa?'سهام':'Stocks',bc:'var(--violet)',tit:fa?'بورس تهران — پرتفوی هوشمند':'Tehran Bourse — Smart Portfolio',cat:fa?'سهام ایران':'Iran Equities',desc:fa?`با امتیاز ${sc}/100، AI پیشنهاد: پتروشیمی، فلزات، بانکی. تاریخاً ۸۰٪+ بازده سالانه.`:`Score ${sc}/100 — AI suggests: Petrochemicals, metals, banking. Historical 80%+ annual.`,sts:[{v:'80%+',l:fa?'تاریخی':'Historical'},{v:fa?'متوسط':'Med',l:fa?'ریسک':'Risk'},{v:'TSE',l:'Market'}],cta:fa?'مشاوره سهام':'Get Advice',ctc:'#fff',ctbg:'var(--violet)'},
+    {ico:'🏠',ic:'var(--mint)',bg:'var(--mintA)',bdg:fa?'ریسک کم':'Low Risk',bc:'var(--mint)',tit:fa?'صندوق زمین و ساختمان':'Real Estate Fund (REIT)',cat:fa?'ملک':'Real Estate',desc:fa?`صندوق‌های زمین آگاه و ارزش‌آفرین. بازده ۳۵-۴۵٪. حداقل سرمایه ۱۰ میلیون تومان.`:`Agah and Arzeshafarin funds. 35-45% annual return. Min 10M Toman.`,sts:[{v:'35-45%',l:fa?'بازده':'Return'},{v:'REIT',l:'Type'},{v:fa?'کم':'Low',l:fa?'ریسک':'Risk'}],cta:fa?'اطلاعات بیشتر':'Learn More',ctc:'#000',ctbg:'var(--mint)'},
+  ];
+  document.getElementById('mktlist').innerHTML=prods.map(p=>`
+    <div class="mcard">
+      <div class="mhdr">
+        <div class="mico" style="background:${p.bg}"><span style="font-family:'DM Sans'">${p.ico}</span></div>
+        <div><div class="mtit">${p.tit}</div><div class="mcat">${p.cat}</div></div>
+      </div>
+      <div class="mbdg" style="color:${p.bc};background:${p.bg}">${p.bdg}</div>
+      <div class="mdesc">${p.desc}</div>
+      <div class="msts">${p.sts.map(s=>`<div class="mst"><div class="v">${s.v}</div><div class="l">${s.l}</div></div>`).join('')}</div>
+      <button class="mcta" style="background:${p.ctbg};color:${p.ctc}" onclick="showToast('${fa?'بزودی...':'Coming soon...'}')">${p.cta}</button>
+    </div>`).join('');
+}
+
+function navTo(pg,el){
+  document.querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
+  document.getElementById('pg-'+pg).classList.add('on');
+  if(el)el.classList.add('on');
+  if(pg==='wealth'){renderGrid();renderTicker();}
+  if(pg==='accounts')renderAcc();
+  if(pg==='market')renderMkt();
+  if(pg==='insights'){recalc();}
+}
+
+function applyLangVis(){
+  document.querySelectorAll('[data-fa],[data-en]').forEach(el=>{
+    if(el.dataset.fa!==undefined)el.style.display=lang==='fa'?'inline':'none';
+    if(el.dataset.en!==undefined)el.style.display=lang==='en'?'inline':'none';
+  });
+}
+
+function launch(){
+  save();showScreen('apps');
+  const av=(U.name||'N').charAt(0).toUpperCase();
+  ['av1','av2','av3','av4','av5'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=av;});
+  document.getElementById('apnm').textContent=U.name||'NEXUS';
+  document.getElementById('lbtn').textContent=lang==='fa'?'EN':'فا';
+  applyLangVis();
+  fetchPrices().then(()=>{recalc();renderIns();renderAcc();renderMkt();renderGrid();});
+}
+
+function save(){
+  localStorage.setItem('nxu',JSON.stringify(U));
+  localStorage.setItem('nxa',JSON.stringify(assets));
+  localStorage.setItem('nxlang',lang);
+}
+
+function init(){
+  const sl=localStorage.getItem('nxlang');
+  if(sl){lang=sl;document.body.className=sl;document.documentElement.dir=sl==='fa'?'rtl':'ltr';}
+  const su=localStorage.getItem('nxu');
+  if(su){U=JSON.parse(su);assets=JSON.parse(localStorage.getItem('nxa')||'[]');launch();}
+  else{showScreen('ls');}
+}
+init();
+</script>
+</body>
+</html>
